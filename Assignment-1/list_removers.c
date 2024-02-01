@@ -6,7 +6,7 @@
  */
 
 /*
-* I am lusing this list from one of the student from CMPT-332 
+* I am using this list from one of the student from CMPT-332 
 * with his permission.
 */
 
