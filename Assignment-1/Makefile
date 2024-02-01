@@ -6,6 +6,14 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90 -g 
 
+client.o: client.c
+	$(CC) $(CFLAGS) -c client.c
+client: client.o
+	$(CC) -o client client.o
+server: server.o
+	$(CC) -o server server.o
+server.o: server.c
+	$(CC) $(CFLAGS) -c server.c
 
 list_basic.o: list_basic.c list.h
 	$(CC) $(CFLAGS) -c list_basic.c -I .
@@ -26,3 +34,6 @@ liblist.a: list_basic.o list_adders.o list_movers.o list_removers.o \
 	list_search.o
 	ar rcs liblist.a list_basic.o list_adders.o list_movers.o \
 	list_removers.o list_search.o
+
+clean:
+	rm -f *.o server client
